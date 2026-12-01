@@ -33,3 +33,129 @@ for(const [s,label] of [['pending','लंबित'],['published','प्रक
 async function refresh(){const g=++generation,u=auth.currentUser,a=u?.uid===ADMIN;profile=null;$('info').textContent=u?.email||'';$('profile').replaceChildren();$('mine').replaceChildren();$('applications').replaceChildren();$('adminNews').replaceChildren();if(!u){view(tab);return}if(!a)profile=(await getDoc(doc(db,'reporters',u.uid))).data()||null;if(g!==generation)return;const n=profile;if(a)$('profile').append(el('h2','एडमिन प्रोफाइल'));else if(n){$('profile').append(el('h2',n.name),el('p','नियुक्ति स्थिति: '+n.status));media(n.portraitPath,'img',$('profile'));if(n.status==='approved')for(const k of ['प्रेस कार्ड','नियुक्ति पत्र'])$('profile').append(btn(k,()=>printDoc(n,k)))}view(tab);if(a||n?.status==='approved')await list('mine','uid',u.uid,'mine',g);if(a){const s=await getDocs(collection(db,'reporters'));if(g!==generation)return;for(const d of s.docs){const n=d.data(),a=el('article');a.append(el('h3',n.name+' — '+n.status),el('p',n.email));for(const [k,v] of Object.entries(fields))a.append(el('p',v+': '+(n[k]||'')));for(const k of ['portrait','identity','signature'])media(n[k+'Path'],'img',a);for(const [label,status] of [['मंजूर / सक्रिय','approved'],['अस्वीकार','rejected'],['निष्क्रिय','disabled']])a.append(btn(label,async()=>{await updateDoc(d.ref,status==='approved'?{status,reporterId:'TN-'+d.id,approvedAt:serverTimestamp()}:{status});await refresh()}));$('applications').append(a)}await list('adminNews','status',filter,'admin',g)}}
 view('home');onAuthStateChanged(auth,()=>{$('password').value='';msg('');refresh().catch(e=>msg(e.message))});
 </script></body></html>
+
+<script type="module">
+const YOUTUBE =
+'https://www.youtube.com/@TejNazarNewsJharkhand';
+
+const style = document.createElement('style');
+style.textContent = `
+.youtube-link{
+display:inline-block;
+background:#d00000;
+color:white;
+padding:8px 12px;
+border-radius:7px;
+text-decoration:none;
+font-size:13px;
+margin-top:6px;
+}
+#singleBack{
+background:#b90000;
+color:white;
+width:100%;
+padding:12px;
+margin-bottom:12px;
+}
+`;
+document.head.append(style);
+
+const yt = document.createElement('a');
+yt.href = YOUTUBE;
+yt.target = '_blank';
+yt.rel = 'noopener noreferrer';
+yt.className = 'youtube-link';
+yt.textContent = '▶ YouTube';
+document.querySelector('header div').append(yt);
+
+const home = document.getElementById('home');
+const news = document.getElementById('publicNews');
+const ads = document.getElementById('ads');
+
+const back = document.createElement('button');
+back.id = 'singleBack';
+back.textContent = '← सभी खबरें देखें';
+back.hidden = true;
+home.prepend(back);
+
+back.onclick = () => {
+history.replaceState(null,'',location.pathname);
+showSingleNews();
+};
+
+function showSingleNews(){
+const id = location.hash.startsWith('#news-')
+? location.hash.slice(1) : '';
+
+const target = id
+? document.getElementById(id) : null;
+
+const single = Boolean(id && target);
+
+back.hidden = !single;
+
+for(const section of home.querySelectorAll(':scope > section')){
+section.hidden = single &&
+!section.contains(target);
+}
+
+for(const box of [news,ads]){
+for(const article of box.querySelectorAll('article')){
+article.hidden = single && article !== target;
+}
+}
+
+if(single){
+document.title =
+(target.querySelector('h3')?.textContent || 'समाचार')
++ ' | TEJ NAZAR NEWS';
+}else{
+document.title = 'TEJ NAZAR NEWS | तेज़ नज़र न्यूज़';
+}
+
+for(const article of home.querySelectorAll('article[id^="news-"]')){
+if(article.querySelector('.copy-news-link')) continue;
+
+const copy = document.createElement('button');
+copy.className = 'copy-news-link';
+copy.textContent = '🔗 लिंक कॉपी';
+
+copy.onclick = async () => {
+const url = location.href.split('#')[0]
++ '#' + article.id;
+
+try{
+await navigator.clipboard.writeText(url);
+copy.textContent = '✓ लिंक कॉपी हो गया';
+setTimeout(()=>{
+copy.textContent = '🔗 लिंक कॉपी';
+},2000);
+}catch{
+prompt('खबर का लिंक कॉपी करें',url);
+}
+};
+
+article.append(copy);
+}
+}
+
+const observer = new MutationObserver(showSingleNews);
+
+observer.observe(news,{
+childList:true
+});
+
+observer.observe(ads,{
+childList:true
+});
+
+window.addEventListener('hashchange',showSingleNews);
+
+document.querySelector('[data-tab="home"]')
+.addEventListener('click',()=>{
+history.replaceState(null,'',location.pathname);
+showSingleNews();
+});
+
+showSingleNews();
+</script>
