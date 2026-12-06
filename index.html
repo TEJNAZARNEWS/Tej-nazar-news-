@@ -1,5 +1,73 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#b90000"><title>TEJ NAZAR NEWS | तेज़ नज़र न्यूज़</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#172033;font:16px system-ui;padding-bottom:85px}header{display:flex;align-items:center;justify-content:center;gap:12px;background:white;padding:14px;border-bottom:1px solid #ddd}header img{width:65px;height:65px;object-fit:contain}header div{text-align:center}h1{font:900 clamp(23px,5vw,32px) Arial;color:#b90000;margin:0}header strong{display:block;color:#b90000;font-size:21px}main{max-width:900px;margin:auto;padding:12px}section,article{background:white;border-radius:14px;padding:14px;margin-bottom:12px}article{border:1px solid #ddd}input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:8px;font:inherit}textarea{min-height:150px}button,.youtube{display:inline-block;border:0;border-radius:9px;background:#b90000;color:white;padding:11px;margin:4px;font:inherit;cursor:pointer;text-decoration:none}button:disabled{opacity:.5}img,video{max-width:100%;max-height:480px;border-radius:10px}article p{white-space:pre-wrap;overflow-wrap:anywhere}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:white;border-top:1px solid #ddd;z-index:5}nav button{background:white;color:#b90000;font-size:13px;padding:12px 5px}.strip{display:flex;overflow-x:auto;gap:10px}.strip article{min-width:160px}.banner{background:#00875e;width:100%}[hidden]{display:none!important}#message:not(:empty){background:#fff4d4;padding:12px;white-space:pre-wrap}footer{text-align:center;padding:15px}.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.previews img,.previews video{width:100%;height:120px;object-fit:contain}progress{width:100%}@media print{body>*{display:none!important}#printArea{display:block!important}}
 #shortPreview{align-items:flex-start;scroll-snap-type:x proximity;padding:4px 0 10px}#shortPreview .shortCard{flex:0 0 156px;width:156px;min-width:0;height:228px;padding:0;margin:0;overflow:hidden;background:#fff;color:#172033;border:1px solid #ddd;border-radius:12px;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column} .shortThumb{height:158px;width:100%;position:relative;background:#242832;display:grid;place-items:center;overflow:hidden;color:white}.shortThumb img,.shortThumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}.playMark{position:relative;z-index:1;background:#b90000e8;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;color:white;font-size:20px}.shortTitle{padding:8px;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}.shortCard.addShort .shortThumb{background:#b90000;font-size:36px}.banner{width:100%;margin:4px 0}article video{width:100%;background:#111}article img{display:block;margin:8px auto}nav button{flex:1;margin:0;min-width:0}nav button.active{font-weight:800;background:#fff1f1}header h1{font-weight:900} @media(max-width:420px){header{gap:8px;padding:12px 8px}header img{width:54px;height:54px}h1{font-size:clamp(20px,5.7vw,28px)}main{padding:10px}section{padding:12px}}
+ /* TEJ NAZAR NEWS HEADER */
+header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 8px !important;
+  background: #ffffff !important;
+}
+
+header img {
+  width: 25% !important;
+  height: auto !important;
+  max-height: 220px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+
+header div {
+  width: 75% !important;
+  text-align: center !important;
+}
+
+header h1 {
+  font-family: Arial, sans-serif !important;
+  font-size: clamp(22px, 5.8vw, 48px) !important;
+  font-weight: 1000 !important;
+  color: #d00000 !important;
+  letter-spacing: -0.5px !important;
+  -webkit-text-stroke: 0.6px #d00000;
+  line-height: 1.2 !important;
+}
+
+header strong {
+  font-size: clamp(21px, 5vw, 36px) !important;
+  font-weight: 900 !important;
+  color: #c00000 !important;
+}
+
+.social-wrap {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 5px !important;
+}
+
+.social-icon {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: white !important;
+  font-size: 23px !important;
+  font-weight: bold !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 5px #0002 !important;
+}
+
+.social-label {
+  font-size: 10px !important;
+  color: #222 !important;
+  font-weight: 700 !important;
 </style></head><body><header><img src="logo.png" alt="लोगो"><div><h1>TEJ NAZAR NEWS</h1><strong>तेज़ नज़र न्यूज़</strong>हर खबर पर तेज़ नज़र<br><a class="youtube" href="https://www.youtube.com/@TejNazarNewsJharkhand" target="_blank" rel="noopener">▶ YouTube चैनल</a></div></header><main><div id="message" role="status"></div><div id="home"><section>📍 खबरों का क्षेत्र<select id="districtFilter"><option value="">सभी जिले</option></select><button id="compose">＋ नई खबर तैयार करें</button><button class="banner" id="adLink">📢 विज्ञापन एवं प्रचार</button></section><section><h2>वीडियो न्यूज़ / Shorts</h2><div class="strip" id="shortPreview"></div></section><section><h2>सक्रिय रिपोर्टर</h2><div class="strip" id="activeReporters"></div></section><section><h2>ताज़ा खबरें</h2><div id="publicNews">लोड हो रही हैं…</div></section><section id="adSection"><h2>विज्ञापन / प्रचार</h2><div id="ads"></div></section></div><section id="single" hidden><button id="back">← सभी खबरें</button><div id="singleNews"></div></section><section id="shorts" hidden><h2>वीडियो न्यूज़</h2><div id="shortList"></div></section><section id="login" hidden><h2>लॉगिन / रिपोर्टर बनें</h2><input id="email" type="email" placeholder="ईमेल"><input id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)"><button id="loginBtn">लॉगिन</button><button id="register">नया आवेदक अकाउंट</button><button id="reset">पासवर्ड भूल गए</button></section><section id="account" hidden><p id="info"></p><button id="logout">लॉगआउट</button></section><section id="apply" hidden><h2>रिपोर्टर नियुक्ति आवेदन</h2><form id="application"><div id="fields"></div><label>पासपोर्ट फोटो<input id="portrait" type="file" accept="image/jpeg,image/png,image/webp" required></label><label>मास्क्ड आधार (केवल अंतिम चार अंक दिखाई दें)<input id="identity" type="file" accept="image/jpeg,image/png,image/webp" required></label><label>हस्ताक्षर<input id="signature" type="file" accept="image/jpeg,image/png,image/webp" required></label><label><input style="width:auto" type="checkbox" required> अधिकृत एडमिन दस्तावेज देख सकेंगे।</label><button>आवेदन भेजें</button></form></section><section id="profile" hidden></section><section id="reporter" hidden><h2 id="formTitle">खबर / विज्ञापन भेजें</h2><form id="newsForm"><select id="kind"><option value="news">खबर</option><option value="ad">विज्ञापन / प्रचार</option><option value="short">Shorts</option></select><input id="headline" required maxlength="250" placeholder="शीर्षक"><input id="district" placeholder="जिला"><input id="block" placeholder="प्रखंड"><textarea id="body" required maxlength="50000" placeholder="पूरा विवरण"></textarea><div id="existing" class="previews"></div><label>फोटो (कुल 4, प्रत्येक 10 MB)<input id="photo" multiple type="file" accept="image/jpeg,image/png,image/webp"></label><div id="photoPreview" class="previews"></div><label>वीडियो (कुल 2, प्रत्येक 100 MB)<input id="video" multiple type="file" accept="video/mp4,video/webm"></label><div id="videoPreview" class="previews"></div><progress id="progress" max="100" value="0"></progress><p id="uploadStatus" role="status"></p><button id="saveNews">मंजूरी के लिए भेजें</button><button type="button" id="cancelEdit" hidden>संशोधन रद्द</button></form><h2>मेरी खबरें / विज्ञापन</h2><div id="mine"></div></section><section id="admin" hidden><h2>रिपोर्टर नियुक्ति प्रबंधन</h2><button id="reload">सूची रिफ्रेश करें</button><div id="applications"></div><h2>खबर और विज्ञापन प्रबंधन</h2><div id="filters"></div><div id="adminNews"></div></section><footer>TEJ NAZAR NEWS | गिरिडीह</footer></main><nav><button data-tab="home">⌂ होम</button><button data-tab="shorts">▷ Shorts</button><button data-tab="upload">⊕ अपलोड</button><button data-tab="id">▣ प्रेस कार्ड</button><button data-tab="profile">◎ प्रोफाइल</button></nav><div id="printArea" hidden></div><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
@@ -30,4 +98,89 @@ $('districtFilter').onchange=renderPublic;onSnapshot(query(collection(db,'news')
 async function list(target,field,value,mode,g){const s=await getDocs(query(collection(db,'news'),where(field,'==',value)));if(g!==generation)return;$(target).replaceChildren(...sorted(s.docs).map(d=>card(d,mode)));if(!s.size)$(target).textContent='कोई खबर नहीं'}for(const [s,label] of [['pending','लंबित'],['published','प्रकाशित'],['rejected','अस्वीकृत']])$('filters').append(btn(label,async()=>{filter=s;await refresh()}));$('reload').onclick=()=>run(refresh);
 async function refresh(){const g=++generation,u=auth.currentUser,a=admin();profile=null;$('info').textContent=u?.email||'';for(const id of ['profile','mine','applications','adminNews'])$(id).replaceChildren();if(!u){view(tab);return}if(!a){try{profile=(await getDoc(doc(db,'reporters',u.uid))).data()||null}catch(e){if(g===generation){view(tab);$('apply').hidden=true;$('profile').hidden=false;$('profile').textContent='प्रोफाइल त्रुटि: '+err(e)}return}}if(g!==generation)return;const n=profile;if(a)$('profile').append(el('h2','एडमिन प्रोफाइल'),el('p','एडमिन लॉगिन सफल'));else if(n){$('profile').append(el('h2',n.name),el('p','नियुक्ति स्थिति: '+n.status));media({type:'image',value:n.portraitPath,path:true},$('profile'));if(n.status==='approved')for(const k of ['प्रेस कार्ड','नियुक्ति पत्र'])$('profile').append(btn(k,()=>printDoc(n,k)))}view(tab);const tasks=[];function independent(id,f){$(id).textContent='लोड हो रहा है…';tasks.push(Promise.resolve().then(f).catch(e=>{if(g===generation)$(id).textContent='त्रुटि: '+err(e)}))}if(a||n?.status==='approved')independent('mine',()=>list('mine','uid',u.uid,'mine',g));if(a){independent('adminNews',()=>list('adminNews','status',filter,'admin',g));independent('applications',async()=>{const s=await getDocs(collection(db,'reporters'));if(g!==generation)return;const box=$('applications');box.replaceChildren(el('p','कुल आवेदन: '+s.size));for(const st of ['pending','approved','rejected','disabled'])box.append(el('p',({pending:'लंबित',approved:'मंजूर',rejected:'अस्वीकृत',disabled:'निष्क्रिय'})[st]+': '+s.docs.filter(d=>d.data().status===st).length));if(!s.size)box.append(el('p','कोई रिपोर्टर आवेदन नहीं मिला'));for(const d of s.docs){const r=d.data(),c=el('article');c.append(el('h3',(r.name||'आवेदक')+' — '+r.status),el('p',r.email||''));for(const [k,v] of Object.entries(fields))c.append(el('p',v+': '+(r[k]||'')));for(const k of ['portrait','identity','signature'])media({type:'image',value:r[k+'Path'],path:true},c);for(const [label,status] of [['मंजूर / सक्रिय','approved'],['अस्वीकार','rejected'],['निष्क्रिय','disabled']])c.append(btn(label,async()=>{await updateDoc(d.ref,status==='approved'?{status,reporterId:r.reporterId||'TN-'+d.id,approvedAt:serverTimestamp()}:{status});await refresh()}));box.append(c)}})}await Promise.allSettled(tasks)}
 route();onAuthStateChanged(auth,()=>{clearEdit();$('password').value='';msg('');refresh().catch(e=>msg(err(e)))});
+</script> <script>
+function roundSocialButtons() {
+  document.querySelectorAll("button, a").forEach(el => {
+    if (el.dataset.socialDone) return;
+
+    const text = (
+      el.textContent + " " +
+      (el.getAttribute("title") || "") + " " +
+      (el.getAttribute("aria-label") || "")
+    ).trim().toLowerCase();
+
+    let color = "";
+    let icon = "";
+    let label = "";
+
+    if (text.includes("whatsapp") ||
+        text.includes("व्हाट्सऐप")) {
+      color = "#25D366";
+      icon = "☎";
+      label = "WhatsApp";
+    } else if (text.includes("facebook") ||
+               text.includes("फेसबुक")) {
+      color = "#1877F2";
+      icon = "f";
+      label = "Facebook";
+    } else if (text.includes("twitter") ||
+               text === "x" ||
+               text.includes("x/twitter")) {
+      color = "#000000";
+      icon = "𝕏";
+      label = "X";
+    } else if (text.includes("instagram") ||
+               text.includes("इंस्टाग्राम")) {
+      color = "linear-gradient(135deg,#833AB4,#E1306C,#FCAF45)";
+      icon = "◎";
+      label = "Instagram";
+    } else if (text.includes("लिंक कॉपी") ||
+               text.includes("copy link")) {
+      color = "#64748b";
+      icon = "🔗";
+      label = "लिंक कॉपी";
+    } else if (text === "share" ||
+               text === "शेयर") {
+      color = "#2563eb";
+      icon = "↗";
+      label = "शेयर";
+    }
+
+    if (!color) return;
+
+    el.dataset.socialDone = "yes";
+    el.classList.add("social-icon");
+    el.style.setProperty("background", color, "important");
+    el.setAttribute("aria-label", label);
+    el.setAttribute("title", label);
+    el.textContent = icon;
+
+    const wrap = document.createElement("span");
+    wrap.className = "social-wrap";
+
+    const caption = document.createElement("span");
+    caption.className = "social-label";
+    caption.textContent = label;
+
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    wrap.appendChild(caption);
+  });
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  roundSocialButtons
+);
+
+const socialObserver = new MutationObserver(
+  roundSocialButtons
+);
+
+socialObserver.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+roundSocialButtons();
 </script></body></html>
