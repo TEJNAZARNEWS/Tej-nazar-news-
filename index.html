@@ -23,6 +23,8 @@ const SUPABASE_URL='https://rjsqysspmgizjedtgpmh.supabase.co',SUPABASE_KEY='sb_p
 async function cloudUpload(file,type,onProgress){
  const user=auth.currentUser;if(!user||user.isAnonymous)throw Error('रिपोर्टर लॉगिन जरूरी');
  const token=await user.getIdToken(true);
+ const result = await user.getIdTokenResult();
+alert("Role: " + (result.claims.role || "Missing"));
  const ext=type==='image'?({'image/png':'png','image/webp':'webp'}[file.type]||'jpg'):({'video/webm':'webm'}[file.type]||'mp4');
  const path=[SUPABASE_BUCKET,user.uid,type,crypto.randomUUID()+'.'+ext].map(encodeURIComponent).join('/');
  return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',SUPABASE_URL+'/storage/v1/object/'+path);x.timeout=600000;x.setRequestHeader('apikey',SUPABASE_KEY);x.setRequestHeader('Authorization','Bearer '+token);x.setRequestHeader('Content-Type',file.type||'application/octet-stream');x.setRequestHeader('x-upsert','false');x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total)};x.onload=()=>{if(x.status>=200&&x.status<300){onProgress(1);ok(SUPABASE_URL+'/storage/v1/object/public/'+path)}else{let detail=x.responseText;try{const r=JSON.parse(detail);detail=r.message||r.error||detail}catch{}no(Error('Supabase '+x.status+': '+detail))}};x.onerror=()=>no(Error('नेटवर्क त्रुटि'));x.ontimeout=()=>no(Error('अपलोड समय सीमा समाप्त'));x.send(file)})
